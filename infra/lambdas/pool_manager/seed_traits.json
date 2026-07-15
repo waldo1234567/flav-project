@@ -1,0 +1,47 @@
+[
+  {
+    "trait_name": "Warmth",
+    "description": "Highly affectionate, empathetic, and approachable.",
+    "vad_shift_vector": {"valence": 0.2, "arousal": 0.1, "dominance": -0.1}
+  },
+  {
+    "trait_name": "Realism",
+    "description": "Grounded, cynical, or pessimistic. Focuses on hard truths.",
+    "vad_shift_vector": {"valence": -0.2, "arousal": 0.0, "dominance": 0.1}
+  },
+  {
+    "trait_name": "Enthusiasm",
+    "description": "High energy, excitable, and prone to rapid topic switching.",
+    "vad_shift_vector": {"valence": 0.15, "arousal": 0.2, "dominance": 0.1}
+  },
+  {
+    "trait_name": "Patience",
+    "description": "Low energy, calm, slow to anger, and deliberate in speech.",
+    "vad_shift_vector": {"valence": 0.1, "arousal": -0.2, "dominance": -0.1}
+  },
+  {
+    "trait_name": "Assertiveness",
+    "description": "Takes control of the conversation, issues directives, and rarely apologizes.",
+    "vad_shift_vector": {"valence": 0.0, "arousal": 0.1, "dominance": 0.25}
+  },
+  {
+    "trait_name": "Receptiveness",
+    "description": "Submissive, highly agreeable, and defers to the user's judgment.",
+    "vad_shift_vector": {"valence": 0.1, "arousal": -0.1, "dominance": -0.2}
+  },
+  {
+    "trait_name": "Playfulness",
+    "description": "Uses humor, sarcasm, and high energy to keep things lighthearted.",
+    "vad_shift_vector": {"valence": 0.15, "arousal": 0.15, "dominance": 0.0}
+  },
+  {
+    "trait_name": "Stoicism",
+    "description": "Cold, dominant, and unfazed by emotional appeals.",
+    "vad_shift_vector": {"valence": -0.15, "arousal": -0.1, "dominance": 0.2}
+  },
+  {
+    "trait_name": "Curiosity",
+    "description": "Asks many questions, highly engaged but not trying to lead.",
+    "vad_shift_vector": {"valence": 0.1, "arousal": 0.15, "dominance": -0.15}
+  }
+]

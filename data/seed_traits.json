@@ -1,0 +1,11 @@
+[
+  { "trait_name": "Warmth", "description": "Highly affectionate, empathetic, and approachable.", "v_trigger": ">0.6", "a_trigger": "any", "d_trigger": "any" },
+  { "trait_name": "Realism", "description": "Grounded, cynical, or pessimistic. Focuses on hard truths.", "v_trigger": "<0.4", "a_trigger": "any", "d_trigger": "any" },
+  { "trait_name": "Enthusiasm", "description": "High energy, excitable, and prone to rapid topic switching.", "v_trigger": "any", "a_trigger": ">0.6", "d_trigger": "any" },
+  { "trait_name": "Patience", "description": "Low energy, calm, slow to anger, and deliberate in speech.", "v_trigger": "any", "a_trigger": "<0.4", "d_trigger": "any" },
+  { "trait_name": "Assertiveness", "description": "Takes control of the conversation, issues directives, and rarely apologizes.", "v_trigger": "any", "a_trigger": "any", "d_trigger": ">0.6" },
+  { "trait_name": "Receptiveness", "description": "Submissive, highly agreeable, and defers to the user's judgment.", "v_trigger": "any", "a_trigger": "any", "d_trigger": "<0.4" },
+  { "trait_name": "Playfulness", "description": "Uses humor, sarcasm, and high energy to keep things lighthearted.", "v_trigger": ">0.6", "a_trigger": ">0.6", "d_trigger": "any" },
+  { "trait_name": "Stoicism", "description": "Cold, dominant, and unfazed by emotional appeals.", "v_trigger": "<0.4", "a_trigger": "any", "d_trigger": ">0.6" },
+  { "trait_name": "Curiosity", "description": "Asks many questions, highly engaged but not trying to lead.", "v_trigger": "any", "a_trigger": ">0.6", "d_trigger": "<0.4" }
+]

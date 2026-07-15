@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLAV | Agentic Personality Engine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap');
+
+        body {
+            background-color: #0f111a;
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-mono {
+            font-family: 'Fira Code', monospace;
+        }
+
+        .terminal-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .terminal-scroll::-webkit-scrollbar-track {
+            background: #1a1d27;
+        }
+
+        .terminal-scroll::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+
+        .pulse-text {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: .5;
+            }
+        }
+    </style>
+
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-4">
+    <main class="w-full max-w-2xl bg-[#1a1d27] rounded-xl shadow-2xl border border-gray-800 overflow-hidden">
+
+        <header class="bg-[#232736] p-4 border-b border-gray-800 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                <span class="ml-4 font-mono text-sm text-gray-400 font-semibold tracking-wider">FLAV //
+                    TERMINAL_LAUNCHER</span>
+            </div>
+            <i data-lucide="terminal" class="text-gray-500 w-5 h-5"></i>
+        </header>
+
+        <div class="p-8">
+            <div id="state-idle" class="text-center space-y-6 block">
+                <div
+                    class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-cyan-900/30 text-cyan-400 mb-4">
+                    <i data-lucide="cpu" class="w-10 h-10"></i>
+                </div>
+                <h1 class="text-3xl font-bold text-white">Initialize FLAV Environment</h1>
+                <p class="text-gray-400 max-w-md mx-auto">
+                    Launch a secure, isolated container to access the FLAV mathematical persona engine. Containers spin
+                    down automatically after 15 minutes of inactivity.
+                </p>
+                <button onclick="startProvisioning()"
+                    class="mt-8 bg-cyan-600 hover:bg-cyan-500 text-white font-semibold py-3 px-8 rounded-lg shadow-[0_0_15px_rgba(8,145,178,0.5)] transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2 mx-auto">
+                    <i data-lucide="power" class="w-5 h-5"></i>
+                    <span>Boot Terminal</span>
+                </button>
+            </div>
+
+            <div id="state-loading" class="hidden space-y-6">
+                <div class="flex items-center justify-between mb-2">
+                    <h2 class="text-lg font-semibold text-cyan-400 pulse-text flex items-center">
+                        <i data-lucide="loader-2" class="w-5 h-5 animate-spin mr-2"></i>
+                        Provisioning Container...
+                    </h2>
+                    <span id="timer" class="font-mono text-gray-500">00:00</span>
+                </div>
+
+                <div class="bg-[#0f111a] rounded-lg p-4 font-mono text-sm h-48 overflow-y-auto terminal-scroll border border-gray-800"
+                    id="terminal-log">
+                    <div class="text-gray-500">System initializing...</div>
+                </div>
+            </div>
+
+            <div id="state-ready" class="hidden space-y-8">
+                <div class="text-center">
+                    <div
+                        class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-900/30 text-green-400 mb-4">
+                        <i data-lucide="check-circle" class="w-8 h-8"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white">Environment Online</h2>
+                    <p class="text-gray-400 mt-2">Your secure terminal is ready. Use the credentials below to
+                        authenticate.</p>
+                </div>
+
+                <div class="bg-[#0f111a] rounded-lg border border-gray-800 p-6 space-y-4">
+
+                    <div>
+                        <label class="block text-xs font-semibold tracking-wider text-gray-500 uppercase mb-1">Terminal
+                            Username</label>
+                        <div class="flex items-center bg-[#1a1d27] rounded border border-gray-700">
+                            <input type="text" id="cred-user" readonly
+                                class="w-full bg-transparent text-cyan-300 font-mono text-sm p-3 outline-none"
+                                value="...">
+                            <button onclick="copyToClipboard('cred-user')"
+                                class="p-3 text-gray-400 hover:text-white transition-colors border-l border-gray-700">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold tracking-wider text-gray-500 uppercase mb-1">Terminal
+                            Password</label>
+                        <div class="flex items-center bg-[#1a1d27] rounded border border-gray-700">
+                            <input type="text" id="cred-pass" readonly
+                                class="w-full bg-transparent text-cyan-300 font-mono text-sm p-3 outline-none"
+                                value="...">
+                            <button onclick="copyToClipboard('cred-pass')"
+                                class="p-3 text-gray-400 hover:text-white transition-colors border-l border-gray-700">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#" id="terminal-link" target="_blank"
+                    class="w-full bg-green-600 hover:bg-green-500 text-white font-semibold py-4 rounded-lg shadow-[0_0_15px_rgba(22,163,74,0.3)] transition-all duration-300 flex items-center justify-center space-x-2">
+                    <span>Connect via Cloudflare</span>
+                    <i data-lucide="external-link" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast"
+        class="fixed bottom-5 right-5 bg-gray-800 border border-gray-700 text-white px-4 py-3 rounded shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 flex items-center space-x-2">
+        <i data-lucide="check" class="w-4 h-4 text-green-400"></i>
+        <span>Copied to clipboard</span>
+    </div>
+    <script>
+        lucide.createIcons();
+        const API_BASE = 'https://v4982z54oj.execute-api.ap-northeast-1.amazonaws.com';
+        const stateIdle = document.getElementById('state-idle');
+        const stateLoading = document.getElementById('state-loading');
+        const stateReady = document.getElementById('state-ready');
+        const terminalLog = document.getElementById('terminal-log');
+        const timerDisplay = document.getElementById('timer');
+
+        let pollingInterval;
+        let startTime;
+        let timerInterval;
+
+        function addLog(message, isSuccess = false) {
+            const el = document.createElement('div');
+            el.className = `mt-1 ${isSuccess ? 'text-green-400' : 'text-gray-300'}`;
+            el.innerHTML = `<span class="text-gray-600 mr-2">[${new Date().toISOString().split('T')[1].substring(0, 8)}]</span> ${message}`;
+            terminalLog.appendChild(el);
+            terminalLog.scrollTop = terminalLog.scrollHeight;
+        }
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = Math.floor((now - startTime) / 1000);
+            const m = String(Math.floor(diff / 60)).padStart(2, '0');
+            const s = String(diff % 60).padStart(2, '0');
+            timerDisplay.innerText = `${m}:${s}`;
+        }
+
+        async function startProvisioning() {
+            stateIdle.classList.remove('block');
+            stateIdle.classList.add('hidden');
+            stateLoading.classList.remove('hidden');
+            stateLoading.classList.add('block');
+
+            startTime = new Date();
+            timerInterval = setInterval(updateTimer, 1000);
+
+            try {
+                addLog('Requesting secure session ID from API Gateway...');
+
+                const res = await fetch(`${API_BASE}/sessions`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                console.log(res);
+                if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
+
+                const data = await res.json();
+                console.log(data);
+                addLog(`Received Task ID: ${data.task_id.substring(0, 8)}...`, true);
+                addLog('Waiting for AWS Fargate cold-start (This may take 1-2 minutes)...');
+
+                // Begin Polling
+                startPolling(data.task_id, data.session_id);
+
+            } catch (err) {
+                addLog(`<span class="text-red-500">Error: ${err.message}</span>`);
+                clearInterval(timerInterval);
+            }
+        }
+
+        function startPolling(taskId, sessionId) {
+            pollingInterval = setInterval(async () => {
+                try {
+                    addLog('Polling status...');
+                    const res = await fetch(`${API_BASE}/sessions?task_id=${taskId}&session_id=${sessionId}`);
+                    const data = await res.json();
+
+                    if (data.status && (data.status.toUpperCase() === 'ready' || data.url)) {
+
+                        clearInterval(pollingInterval);
+                        clearInterval(timerInterval);
+                        addLog('Container provisioned successfully.', true);
+
+                        setTimeout(() => {
+                            showReadyScreen(data);
+                        }, 1000);
+
+                    } else {
+                        addLog(`Status: ${data.status}`);
+                    }
+                } catch (err) {
+                    addLog(`<span class="text-yellow-500">Polling issue: Retrying...</span>`);
+                }
+            }, 5000);
+        }
+
+        function showReadyScreen(data) {
+            stateLoading.classList.remove('block');
+            stateLoading.classList.add('hidden');
+            stateReady.classList.remove('hidden');
+            stateReady.classList.add('block');
+
+            document.getElementById('cred-user').value = data.login_credentials?.username || 'flav_user';
+            document.getElementById('cred-pass').value = data.login_credentials?.password || 'missing_password';
+
+            const linkBtn = document.getElementById('terminal-link');
+            linkBtn.href = data.url || 'https://draw-www-pre-curve.trycloudflare.com';
+        }
+
+        function copyToClipboard(elementId) {
+            const input = document.getElementById(elementId);
+            input.select();
+            input.setSelectionRange(0, 99999);
+
+            document.execCommand("copy");
+
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-20', 'opacity-0');
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+    </script>
+</body>
+
+</html>

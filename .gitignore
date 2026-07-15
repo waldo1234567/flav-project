@@ -1,0 +1,9 @@
+**/.terraform/
+**/__pycache__/
+*.py[cod]
+
+.vscode
+
+**/.terraform.lock.hcl
+
+**/terraform.tfstate
